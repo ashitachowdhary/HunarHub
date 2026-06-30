@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>HunarHub - Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+
+    <div class="sidebar-user" id="sidebarUser">
+        <p>Not logged in</p>
+        <strong><a href="login.html" style="color:white;text-decoration:none;">Sign In →</a></strong>
+    </div>
+
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html" class="active"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <a href="#"><span class="sidebar-icon">🎓</span> Workshops</a>
+    <a href="#"><span class="sidebar-icon">📖</span> Stories</a>
+    <a href="join.html"><span class="sidebar-icon">👥</span> Community</a>
+
+    <div class="sidebar-section">Seller</div>
+    <a href="add.html"><span class="sidebar-icon">➕</span> Add Item</a>
+    <a href="dashboard.html"><span class="sidebar-icon">📊</span> Dashboard</a>
+    <a href="profile.html"><span class="sidebar-icon">👤</span> My Profile</a>
+
+    <div class="sidebar-section">Account</div>
+    <a href="login.html" id="sidebarLoginLink"><span class="sidebar-icon">🔑</span> Login</a>
+    <a href="join.html"><span class="sidebar-icon">🚀</span> Register</a>
+    <a href="#" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul>
+        <li><a href="index.html" class="active">Marketplace</a></li>
+        <li><a href="#">Workshops</a></li>
+        <li><a href="#">Stories</a></li>
+        <li><a href="#">Community</a></li>
+    </ul>
+    <div class="nav-right">
+        <input type="text" placeholder="Search crafts..." id="searchbox">
+        <a href="join.html" class="btn-join">Join Hub</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-box">
+        <h1>Empowering Local<br>Craftsmanship</h1>
+        <p>Connecting world-class artisans with conscious collectors globally.</p>
+        <div class="hero-search">
+            <input type="text" placeholder="What craft are you looking for?" id="heroSearch">
+            <button onclick="doHeroSearch()">Search</button>
+        </div>
+    </div>
+</section>
+
+<!-- BROWSE BY CATEGORY -->
+<section class="categories">
+    <div class="section-header">
+        <h2>Browse by Category</h2>
+        <a href="#listings">View All →</a>
+    </div>
+    <div class="cat-grid">
+        <div class="cat-item" onclick="filterAndScroll('Potter')">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="Pottery">
+            <p>Pottery & Ceramics</p>
+        </div>
+        <div class="cat-item" onclick="filterAndScroll('Tailor')">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Textiles">
+            <p>Hand-woven Textiles</p>
+        </div>
+        <div class="cat-item" onclick="filterAndScroll('Cobbler')">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Cobbler">
+            <p>Cobbler & Shoe Repair</p>
+        </div>
+        <div class="cat-item" onclick="filterAndScroll('Artisan')">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt="Artisan">
+            <p>Artisan & Metalwork</p>
+        </div>
+    </div>
+</section>
+
+<!-- ALL LISTINGS -->
+<section class="live-section" id="listings">
+    <div class="section-header">
+        <h2>All Listings</h2>
+        <a href="add.html">+ Add Yours</a>
+    </div>
+
+    <div class="cat-filter">
+        <button class="cat-btn active" data-category="all" onclick="setFilter(this,'all')">All</button>
+        <button class="cat-btn" data-category="Tailor" onclick="setFilter(this,'Tailor')">✂️ Tailor</button>
+        <button class="cat-btn" data-category="Potter" onclick="setFilter(this,'Potter')">🏺 Potter</button>
+        <button class="cat-btn" data-category="Cobbler" onclick="setFilter(this,'Cobbler')">👞 Cobbler</button>
+        <button class="cat-btn" data-category="Vendor" onclick="setFilter(this,'Vendor')">🛒 Vendor</button>
+        <button class="cat-btn" data-category="Artisan" onclick="setFilter(this,'Artisan')">🎨 Artisan</button>
+    </div>
+
+    <div class="cards" id="serviceCards">
+        <p class="no-results">Loading services...</p>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+    <div class="mission-img">
+        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600&q=80" alt="Artisan">
+    </div>
+    <div class="mission-text">
+        <p class="mission-eyebrow">OUR MISSION</p>
+        <h2>Bridging Heritage and Modernity</h2>
+        <p>HunarHub was born from a simple belief: that every craft tells a story worth preserving. We provide a digital stage for traditional skills to thrive in a modern world.</p>
+        <p>By eliminating intermediaries, we ensure that artisans receive the respect and compensation they deserve.</p>
+        <a href="join.html" class="btn-story">Read Our Story 📖</a>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Ready to join our growing community?</h2>
+    <p>Whether you're an artisan or a collector, there's a place for you in the Hub.</p>
+    <div class="cta-btns">
+        <a href="join.html" class="btn-white">Start Selling</a>
+        <a href="#listings" class="btn-ghost">Explore Gallery</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-left">
+        <p class="footer-logo">HUNARHUB</p>
+        <p class="footer-copy">© 2024 HUNARHUB. GROUNDED IN CRAFTSMANSHIP.</p>
+    </div>
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+</footer>
+
+<script>
+    /* ---- Sidebar ---- */
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+    function logout() {
+        localStorage.removeItem('hh_loggedIn');
+        location.reload();
+    }
+
+    /* ---- Show logged in user in sidebar ---- */
+    let user = JSON.parse(localStorage.getItem('hh_loggedIn') || 'null');
+    if (user) {
+        document.getElementById('sidebarUser').innerHTML =
+            '<p>Logged in as</p><strong>' + user.name + '</strong>';
+    }
+
+    /* ---- Load services ---- */
+    let allServices = [];
+    let activeFilter = 'all';
+
+    fetch('/services')
+        .then(r => r.json())
+        .then(data => { allServices = data; showCards(data); })
+        .catch(() => {
+            document.getElementById('serviceCards').innerHTML =
+                '<p class="no-results">Could not load services. Is the server running?</p>';
+        });
+
+    function showCards(list) {
+        let box = document.getElementById('serviceCards');
+        if (!list.length) {
+            box.innerHTML = '<p class="no-results">No services found. <a href="add.html">Add one →</a></p>';
+            return;
+        }
+        box.innerHTML = list.map(s => `
+            <div class="card" onclick="location.href='product.html?id=${s.id}'">
+                <img src="${s.image||'https://via.placeholder.com/260x145?text=No+Image'}"
+                     alt="${s.service}"
+                     onerror="this.src='https://via.placeholder.com/260x145?text=No+Image'">
+                <div class="card-body">
+                    <h4>${s.name}</h4>
+                    <p>${s.service}</p>
+                    <span class="card-category">${s.category}</span>
+                    <span class="card-price">₹${s.price}</span>
+                    <a class="card-btn" href="product.html?id=${s.id}" onclick="event.stopPropagation()">View Details</a>
+                </div>
+            </div>`).join('');
+    }
+
+    /* ---- Filter buttons ---- */
+    function setFilter(btn, cat) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = cat;
+        applyFilter();
+    }
+
+    function applyFilter() {
+        let list = activeFilter === 'all' ? allServices
+            : allServices.filter(s => s.category === activeFilter);
+        // also apply search
+        let q = document.getElementById('searchbox').value.toLowerCase().trim();
+        if (q) list = list.filter(s =>
+            s.name.toLowerCase().includes(q) ||
+            s.service.toLowerCase().includes(q) ||
+            s.category.toLowerCase().includes(q));
+        showCards(list);
+    }
+
+    /* ---- Category image click → filter + scroll ---- */
+    function filterAndScroll(cat) {
+        activeFilter = cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-category') === cat);
+        });
+        applyFilter();
+        document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---- Search ---- */
+    document.getElementById('searchbox').addEventListener('input', applyFilter);
+
+    function doHeroSearch() {
+        let q = document.getElementById('heroSearch').value;
+        document.getElementById('searchbox').value = q;
+        applyFilter();
+        document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>

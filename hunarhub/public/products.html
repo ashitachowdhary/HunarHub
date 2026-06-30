@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Service Profile - HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="index.html" style="text-decoration:none;">
+        <h2>HunarHub</h2>
+    </a>
+    <div class="nav-a">
+        <a href="index.html">← All Services</a>
+    </div>
+</nav>
+
+<!-- PROFILE -->
+<div id="profile">
+    <p class="loading">Loading service details...</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 HunarHub | Empowering Local Micro-Entrepreneurs</p>
+</footer>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+fetch("/services")
+    .then(res => res.json())
+    .then(data => {
+        let s = data.find(x => x.id == id);
+        let profile = document.getElementById("profile");
+
+        if (s) {
+            profile.innerHTML = `
+                <div class="profile-box">
+                    <img src="${s.image}" alt="${s.service}" onerror="this.src='https://via.placeholder.com/600x280?text=No+Image'" />
+                    <div class="profile-info">
+                        <h2>${s.name}</h2>
+                        <span class="badge">${s.category}</span>
+                        <p class="service-name">🔧 ${s.service}</p>
+                        <p class="desc">${s.desc || "No description provided."}</p>
+                        <p class="price">₹${s.price}</p>
+                        <button class="book-btn" onclick="alert('Booking request sent to ${s.name}!')">📩 Request Service</button>
+                        <br>
+                        <a href="index.html" class="back-link">← Go Back</a>
+                    </div>
+                </div>
+            `;
+        } else {
+            profile.innerHTML = `<p class="no-results" style="margin-top:60px;">Service not found.</p>`;
+        }
+    })
+    .catch(err => {
+        document.getElementById("profile").innerHTML = `<p class="no-results" style="margin-top:60px;">Error loading service. Please go back and try again.</p>`;
+    });
+</script>
+
+</body>
+</html>

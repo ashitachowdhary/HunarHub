@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard - HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+    <div class="sidebar-user" id="sidebarUser">
+        <p>Logged in as</p>
+        <strong id="sidebarName">...</strong>
+    </div>
+    <div class="sidebar-section">Seller</div>
+    <a href="dashboard.html" class="active"><span class="sidebar-icon">📊</span> Dashboard</a>
+    <a href="add.html"><span class="sidebar-icon">➕</span> Add Item</a>
+    <a href="profile.html"><span class="sidebar-icon">👤</span> My Profile</a>
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <a href="join.html"><span class="sidebar-icon">👥</span> Community</a>
+    <div class="sidebar-section">Account</div>
+    <a href="#" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</a>
+</div>
+
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="#">Sales</a></li>
+        <li><a href="#">Earnings</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="#">🔔</a>
+        <a href="#">⚙️</a>
+        <a href="profile.html">👤</a>
+    </div>
+</nav>
+
+<div class="dashboard">
+    <div class="dash-welcome">
+        <h1 id="welcomeName">Welcome back!</h1>
+        <p>Your workshop is active and thriving today.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <p class="stat-label">Total Items Listed</p>
+            <h2 id="totalSales">0</h2>
+            <p class="stat-note">↑ Your active listings</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p class="stat-label">Total Value</p>
+            <h2 id="totalEarnings">₹0</h2>
+            <p class="stat-note">✔ Combined listing value</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <p class="stat-label">Pending Requests</p>
+            <h2>3</h2>
+            <p class="stat-note warning">Action required soon</p>
+        </div>
+    </div>
+
+    <div class="dash-bottom">
+        <div class="orders-section">
+            <div class="dash-row-header">
+                <h2>My Listed Items</h2>
+                <a href="add.html" class="view-all-link">+ Add New</a>
+            </div>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody">
+                    <tr><td colspan="4" style="text-align:center;color:#999;padding:20px;">No items yet. <a href="add.html" style="color:#C0622A;">Add one →</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="inquiries-section">
+            <div class="dash-row-header">
+                <h2>New Inquiries</h2>
+                <span class="badge-new">3 New</span>
+            </div>
+            <div class="inquiry-card">
+                <div class="inquiry-top">
+                    <strong>Custom Kitchen Cabinetry</strong>
+                    <span>2h ago</span>
+                </div>
+                <p>"I'm looking for a sustainable oak island for my new kitchen renovation..."</p>
+                <div class="inquiry-user">👤 Emily Chen</div>
+            </div>
+            <div class="inquiry-card">
+                <div class="inquiry-top">
+                    <strong>Furniture Restoration</strong>
+                    <span>5h ago</span>
+                </div>
+                <p>"Inherited a Victorian-style vanity and would love to see if you can restore..."</p>
+                <div class="inquiry-user">👤 David Miller</div>
+            </div>
+            <a href="add.html" class="btn-new-service">+ Create New Service Offering</a>
+        </div>
+    </div>
+</div>
+
+<footer style="margin-top:40px;">
+    <div class="footer-left">
+        <p class="footer-logo">HunarHub</p>
+        <p class="footer-copy">© 2024 Artisanal Connection. Crafted with care.</p>
+    </div>
+    <div class="footer-links">
+        <a href="#">Support</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+    </div>
+</footer>
+
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+    function logout() {
+        localStorage.removeItem('hh_loggedIn');
+        window.location.href = 'login.html';
+    }
+
+    let user = JSON.parse(localStorage.getItem('hh_loggedIn') || 'null');
+    if (!user) { window.location.href = 'login.html'; }
+    else {
+        document.getElementById('welcomeName').textContent = 'Welcome back, ' + user.name + '!';
+        document.getElementById('sidebarName').textContent = user.name;
+    }
+
+    fetch('/services')
+        .then(r => r.json())
+        .then(services => {
+            let mine = services.filter(s => s.name === user.name);
+            document.getElementById('totalSales').textContent = mine.length;
+            document.getElementById('totalEarnings').textContent =
+                '₹' + mine.reduce((a, s) => a + Number(s.price), 0).toLocaleString();
+
+            let tbody = document.getElementById('ordersBody');
+            if (!mine.length) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#999;padding:20px;">No items yet. <a href="add.html" style="color:#C0622A;">Add one →</a></td></tr>';
+            } else {
+                tbody.innerHTML = mine.map(s => `
+                    <tr>
+                        <td>${s.service}</td>
+                        <td>${s.category}</td>
+                        <td>₹${s.price}</td>
+                        <td><span class="badge listed">LISTED</span></td>
+                    </tr>`).join('');
+            }
+        }).catch(() => {});
+</script>
+</body>
+</html>

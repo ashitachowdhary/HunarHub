@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login - HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <a href="join.html"><span class="sidebar-icon">🚀</span> Join Hub</a>
+    <div class="sidebar-section">Account</div>
+    <a href="login.html" class="active"><span class="sidebar-icon">🔑</span> Login</a>
+    <a href="join.html"><span class="sidebar-icon">📝</span> Register</a>
+</div>
+
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul></ul>
+    <div class="nav-icons">
+        <a href="index.html">← Back to Home</a>
+    </div>
+</nav>
+
+<div class="login-page">
+    <div class="login-left">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80" alt="Craft">
+        <div class="login-left-text">
+            <h2>HunarHub</h2>
+            <p>Join a community where every stitch, stroke, and sculpt matters. Your craftsmanship, our connection.</p>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <h1>Welcome Back</h1>
+        <p class="login-sub">Please enter your details to access your workshop dashboard.</p>
+
+        <div id="loginAlert" style="display:none;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;"></div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon">
+                <span>✉️</span>
+                <input type="email" placeholder="name@artisan.com" id="loginEmail">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="label-row">
+                <label>Password</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <div class="input-icon">
+                <span>🔒</span>
+                <input type="password" placeholder="••••••••" id="loginPassword">
+            </div>
+        </div>
+
+        <div class="remember-row">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me for 30 days</label>
+        </div>
+
+        <button class="btn-login-submit" onclick="handleLogin()">Sign In</button>
+
+        <div class="divider"><span>Or continue with</span></div>
+        <button class="btn-google">G &nbsp; Sign in with Google</button>
+
+        <p class="signup-link">Don't have an account? <a href="join.html">Sign Up</a></p>
+    </div>
+</div>
+
+<footer class="login-footer">
+    <p>Artisanal Connection</p>
+    <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Support</a>
+    </div>
+    <p>© 2024 Artisanal Connection. Crafted with care.</p>
+</footer>
+
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+
+    function showAlert(msg, type) {
+        let el = document.getElementById('loginAlert');
+        el.style.display = 'block';
+        el.style.background = type === 'error' ? '#FFF0F0' : '#F0FFF4';
+        el.style.color = type === 'error' ? '#C0622A' : '#16A34A';
+        el.style.border = '1px solid ' + (type === 'error' ? '#FECACA' : '#BBF7D0');
+        el.textContent = msg;
+    }
+
+    function handleLogin() {
+        let email = document.getElementById('loginEmail').value.trim();
+        let password = document.getElementById('loginPassword').value.trim();
+        if (!email || !password) { showAlert('Please fill all fields.', 'error'); return; }
+
+        let users = JSON.parse(localStorage.getItem('hh_users') || '[]');
+        let user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+            localStorage.setItem('hh_loggedIn', JSON.stringify(user));
+            showAlert('Welcome back, ' + user.name + '! Redirecting...', 'success');
+            setTimeout(() => {
+                window.location.href = user.role === 'seller' ? 'dashboard.html' : 'index.html';
+            }, 1000);
+        } else {
+            showAlert('Wrong email or password. Try again.', 'error');
+        }
+    }
+</script>
+</body>
+</html>

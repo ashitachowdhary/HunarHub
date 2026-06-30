@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Profile - HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+    <div class="sidebar-user" id="sidebarUser">
+        <p>Logged in as</p>
+        <strong id="sidebarName">...</strong>
+    </div>
+    <div class="sidebar-section">Seller</div>
+    <a href="dashboard.html"><span class="sidebar-icon">📊</span> Dashboard</a>
+    <a href="add.html"><span class="sidebar-icon">➕</span> Add Item</a>
+    <a href="profile.html" class="active"><span class="sidebar-icon">👤</span> My Profile</a>
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <div class="sidebar-section">Account</div>
+    <a href="#" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</a>
+</div>
+
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul>
+        <li><a href="index.html">Marketplace</a></li>
+        <li><a href="#">Workshops</a></li>
+        <li><a href="#">Stories</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="dashboard.html">📊</a>
+        <a href="#">🔔</a>
+    </div>
+</nav>
+
+<div class="profile-page">
+
+    <div class="profile-header">
+        <img src="https://i.pravatar.cc/100?img=5" alt="Profile" class="profile-pic" id="profilePic">
+        <h1 id="profileName">Loading...</h1>
+        <p class="profile-trade" id="profileCraft">Craft Artist</p>
+        <p style="font-size:13px;color:#888;margin-bottom:14px;" id="profileCity"></p>
+        <a href="dashboard.html" class="btn-edit">Go to Dashboard</a>
+    </div>
+
+    <div class="profile-section">
+        <h2>My Story</h2>
+        <hr>
+        <p>For over many years, I have dedicated my life to the ancient art of my craft. Today, I combine traditional techniques with modern aesthetics to create sustainable, high-quality items for the conscious home. Every piece I create is a labor of love, made with patience and respect for the materials.</p>
+    </div>
+
+    <div class="profile-section">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="">
+            <img src="https://images.unsplash.com/photo-1474496430558-6bab2a6bd2e1?w=400&q=80" alt="">
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h2>My Products</h2>
+        <div class="profile-products" id="profileProducts">
+            <p style="color:#999;">Loading...</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-left">
+        <p class="footer-logo">HunarHub</p>
+        <p class="footer-copy">© 2024 HunarHub. Built for Craftsmanship.</p>
+    </div>
+    <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact Support</a>
+        <a href="add.html">Sell on HunarHub</a>
+    </div>
+</footer>
+
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+    function logout() {
+        localStorage.removeItem('hh_loggedIn');
+        window.location.href = 'login.html';
+    }
+
+    let user = JSON.parse(localStorage.getItem('hh_loggedIn') || 'null');
+    if (user) {
+        document.getElementById('profileName').textContent = user.name;
+        document.getElementById('sidebarName').textContent = user.name;
+        if (user.craft) document.getElementById('profileCraft').textContent = user.craft;
+        if (user.city) document.getElementById('profileCity').textContent = '📍 ' + user.city;
+    }
+
+    fetch('/services')
+        .then(r => r.json())
+        .then(services => {
+            let mine = user ? services.filter(s => s.name === user.name) : [];
+            let box = document.getElementById('profileProducts');
+            if (!mine.length) {
+                box.innerHTML = '<p style="color:#999;">No products listed yet. <a href="add.html" style="color:#C0622A;">Add one →</a></p>';
+            } else {
+                box.innerHTML = mine.map(s => `
+                    <div class="profile-product-card">
+                        <img src="${s.image||'https://via.placeholder.com/300x190'}"
+                             alt="${s.service}"
+                             onerror="this.src='https://via.placeholder.com/300x190'">
+                        <div class="pp-info">
+                            <h4>${s.service}</h4>
+                            <p class="pp-price">₹${s.price}</p>
+                            <p class="pp-desc">${(s.desc||'').substring(0,80)}${s.desc&&s.desc.length>80?'...':''}</p>
+                            <a href="product.html?id=${s.id}" class="btn-buy">View Details</a>
+                        </div>
+                    </div>`).join('');
+            }
+        }).catch(() => {
+            document.getElementById('profileProducts').innerHTML =
+                '<p style="color:#999;">Could not load. Is the server running?</p>';
+        });
+</script>
+</body>
+</html>

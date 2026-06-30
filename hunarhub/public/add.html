@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Your Craft - HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+    <div class="sidebar-user" id="sidebarUser">
+        <p>Logged in as</p>
+        <strong id="sidebarName">...</strong>
+    </div>
+    <div class="sidebar-section">Seller</div>
+    <a href="dashboard.html"><span class="sidebar-icon">📊</span> Dashboard</a>
+    <a href="add.html" class="active"><span class="sidebar-icon">➕</span> Add Item</a>
+    <a href="profile.html"><span class="sidebar-icon">👤</span> My Profile</a>
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <div class="sidebar-section">Account</div>
+    <a href="#" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</a>
+</div>
+
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul>
+        <li><a href="index.html">Marketplace</a></li>
+        <li><a href="add.html" class="active">Inventory</a></li>
+        <li><a href="#">Insights</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="dashboard.html">📊</a>
+        <a href="profile.html">👤</a>
+    </div>
+</nav>
+
+<div class="add-page">
+    <div class="add-card">
+        <h1>Add Your Craft</h1>
+        <p class="add-sub">Share your masterpiece with the HunarHub community.</p>
+
+        <div class="upload-box">
+            <div class="upload-icon">📷+</div>
+            <p class="upload-title">Click to upload photo</p>
+            <p class="upload-hint">High-resolution JPEG or PNG preferred</p>
+            <input type="file" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" placeholder="e.g. Hand-Thrown Ceramic Pitcher" id="service">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" placeholder="0.00" id="price">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="Potter">🏺 Ceramics / Potter</option>
+                    <option value="Tailor">✂️ Tailor / Textiles</option>
+                    <option value="Cobbler">👞 Cobbler</option>
+                    <option value="Artisan">🎨 Artisan</option>
+                    <option value="Vendor">🛒 Vendor</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" placeholder="Paste an image link here" id="image">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea placeholder="Tell the story of your craft, materials used, and dimensions..." id="desc"></textarea>
+        </div>
+
+        <button class="btn-list" onclick="submitItem()">List Item →</button>
+        <p class="terms">By listing your item, you agree to HunarHub's <a href="#">Seller Policies</a>.</p>
+    </div>
+
+    <div class="quote-banner">
+        <p>"Every piece tells a story of patience and skill." — HunarHub Collective</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <p class="footer-logo">HunarHub</p>
+        <p class="footer-copy">© 2024 HunarHub. Crafted for the community.</p>
+    </div>
+    <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Help Center</a>
+        <a href="#">Contact</a>
+    </div>
+</footer>
+
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+    function logout() {
+        localStorage.removeItem('hh_loggedIn');
+        window.location.href = 'login.html';
+    }
+
+    let user = JSON.parse(localStorage.getItem('hh_loggedIn') || 'null');
+    if (user) {
+        document.getElementById('sidebarName').textContent = user.name;
+    }
+
+    async function submitItem() {
+        let user = JSON.parse(localStorage.getItem('hh_loggedIn') || 'null');
+        if (!user) { alert('Please login first to add items.'); window.location.href = 'login.html'; return; }
+
+        let service = document.getElementById('service').value.trim();
+        let price = document.getElementById('price').value.trim();
+        let category = document.getElementById('category').value;
+        let image = document.getElementById('image').value.trim();
+        let desc = document.getElementById('desc').value.trim();
+
+        if (!service || !price) { alert('Please fill Item Name and Price.'); return; }
+
+        let data = { name: user.name, service, price: Number(price), category, image, desc };
+
+        try {
+            let res = await fetch('/add-service', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            let result = await res.json();
+            alert(result.message);
+            window.location.href = 'dashboard.html';
+        } catch (e) {
+            alert('Error adding item. Is the server running?');
+        }
+    }
+</script>
+</body>
+</html>

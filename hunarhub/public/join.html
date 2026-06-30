@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Join HunarHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <a href="index.html" class="sidebar-logo">HunarHub</a>
+    <div class="sidebar-section">Browse</div>
+    <a href="index.html"><span class="sidebar-icon">🏪</span> Marketplace</a>
+    <a href="#"><span class="sidebar-icon">🎓</span> Workshops</a>
+    <div class="sidebar-section">Account</div>
+    <a href="login.html"><span class="sidebar-icon">🔑</span> Login</a>
+    <a href="join.html" class="active"><span class="sidebar-icon">🚀</span> Register</a>
+</div>
+
+<nav>
+    <div class="nav-left">
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <a href="index.html" class="logo">HunarHub</a>
+    </div>
+    <ul>
+        <li><a href="index.html">Market</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="join.html" class="active">JoinHub</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="login.html">👤</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="join-hero">
+    <div class="join-hero-left">
+        <div class="join-badge">For Modern Artisans</div>
+        <h1>Bring your craft to the digital world.</h1>
+        <p>Join a thriving community of micro-entrepreneurs. Showcase your traditional skills, connect with modern buyers, and grow your artisan business with our specialized tools.</p>
+        <a href="#register" class="btn-primary">Start Your Journey</a>
+    </div>
+    <div class="join-hero-right">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Weaving">
+    </div>
+</section>
+
+<!-- WHY JOIN -->
+<section class="why-join">
+    <h2>Why Join HunarHub?</h2>
+    <p class="why-sub">We provide the foundation so you can focus on what you do best: creating beautiful things.</p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">👁️</div>
+            <h3>Global Visibility</h3>
+            <p>Your products are showcased to a curated audience that values craftsmanship and stories over mass production.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔧</div>
+            <h3>Artisan Tools</h3>
+            <p>Easy-to-use digital storefronts, inventory management, and secure payment processing designed for micro-entrepreneurs.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Supportive Community</h3>
+            <p>Connect with fellow artisans, share techniques, and grow through collaborative learning and local hub events.</p>
+        </div>
+    </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-section" id="register">
+    <div class="register-left">
+        <h2>Ready to showcase your talent?</h2>
+        <p>Fill out this simple form and our community managers will reach out to help you set up your digital workshop.</p>
+        <ul class="perks-list">
+            <li>✔ Verified artisan badge</li>
+            <li>✔ Access to artisan-only forums</li>
+            <li>✔ Personalized shop dashboard</li>
+        </ul>
+    </div>
+    <div class="register-right">
+        <div id="regAlert" style="display:none;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;"></div>
+        <div class="form-group">
+            <label>Your Full Name</label>
+            <input type="text" placeholder="e.g. Elena Rossi" id="regName">
+        </div>
+        <div class="form-group">
+            <label>Your Primary Craft</label>
+            <input type="text" placeholder="e.g. Hand-poured ceramics, Weaving" id="regCraft">
+        </div>
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" placeholder="City, Country" id="regCity">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" id="regEmail">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a password" id="regPass">
+        </div>
+        <button class="btn-register" onclick="handleRegister()">Register Now</button>
+        <p class="terms-note">By joining, you agree to our <a href="#">Terms of Service</a>.</p>
+    </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+    <h2>Join 5,000+ artisans already thriving on HunarHub.</h2>
+    <div class="avatars">
+        <img src="https://i.pravatar.cc/40?img=1" alt="">
+        <img src="https://i.pravatar.cc/40?img=2" alt="">
+        <img src="https://i.pravatar.cc/40?img=3" alt="">
+        <span>+5k</span>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-left">
+        <p class="footer-logo">HunarHub</p>
+    </div>
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Support</a>
+        <a href="#">Artisan Stories</a>
+        <a href="#">Terms</a>
+    </div>
+    <p class="footer-copy">© 2024 HunarHub. Crafted with care.</p>
+</footer>
+
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+
+    function showAlert(id, msg, type) {
+        let el = document.getElementById(id);
+        el.style.display = 'block';
+        el.style.background = type === 'error' ? '#FFF0F0' : '#F0FFF4';
+        el.style.color = type === 'error' ? '#C0622A' : '#16A34A';
+        el.style.border = '1px solid ' + (type === 'error' ? '#FECACA' : '#BBF7D0');
+        el.textContent = msg;
+    }
+
+    function handleRegister() {
+        let name = document.getElementById('regName').value.trim();
+        let email = document.getElementById('regEmail').value.trim();
+        let password = document.getElementById('regPass').value.trim();
+        let city = document.getElementById('regCity').value.trim();
+        let craft = document.getElementById('regCraft').value.trim();
+
+        if (!name || !email || !password) { showAlert('regAlert','Please fill all required fields.','error'); return; }
+
+        let users = JSON.parse(localStorage.getItem('hh_users') || '[]');
+        if (users.find(u => u.email === email)) { showAlert('regAlert','Account already exists. Please login.','error'); return; }
+
+        let user = { id: Date.now(), name, email, password, city, craft, role: 'seller' };
+        users.push(user);
+        localStorage.setItem('hh_users', JSON.stringify(users));
+        localStorage.setItem('hh_loggedIn', JSON.stringify(user));
+
+        showAlert('regAlert', 'Welcome to HunarHub, ' + name + '! Redirecting...', 'success');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    }
+</script>
+</body>
+</html>
